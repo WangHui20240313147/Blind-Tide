@@ -16,7 +16,7 @@ export struct ScreenBg {
           colors: [[Palette.BG_DEEP, 0.0], [Palette.BG_MID, 0.55], [Palette.BG_DEEP, 1.0]]
         })
 
-      // 左上暖光（灯塔）
+      // 左上暖光（闸灯）
       Circle({ width: 260, height: 260 })
         .fill(Palette.ACCENT)
         .opacity(0.12)

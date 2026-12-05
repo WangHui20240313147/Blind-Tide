@@ -22,7 +22,7 @@ struct Index {
 
   aboutToAppear(): void {
     this.refreshSave();
-    // 灯塔呼吸灯：每 1.6s 切换一次透明度
+    // 闸灯呼吸：每 1.6s 切换一次透明度
     this.lightTimer = setInterval(() => {
       this.lightOn = !this.lightOn;
     }, 1600);
@@ -121,12 +121,12 @@ struct Index {
 
         // 标题区
         Column({ space: 6 }) {
-          Text('雾港回声')
+          Text('潮汐盲区')
             .fontSize(52)
             .fontWeight(FontWeight.Bold)
             .letterSpacing(6)
             .fontColor(Palette.TEXT_PRIMARY)
-          Text('ECHOES OF MIST HARBOR')
+          Text('BLIND TIDE')
             .fontSize(11)
             .letterSpacing(3)
             .fontColor(Palette.ACCENT)
@@ -136,7 +136,7 @@ struct Index {
             .strokeWidth(1)
             .color(Palette.ACCENT)
             .margin({ top: 14, bottom: 14 })
-          Text('一封来自三年前的信，\n一座不肯熄灯的塔。')
+          Text('一条被压低的刻度，\n四十分钟没人认领的雨。')
             .fontSize(14)
             .lineHeight(24)
             .textAlign(TextAlign.Center)

@@ -1,10 +1,9 @@
 {
   "name": "entry",
   "version": "1.0.0",
-  "description": "Please describe the basic information.",
+  "description": "潮汐盲区应用入口模块",
   "main": "",
-  "author": "",
-  "license": "",
+  "author": "王慧",
+  "license": "Apache-2.0",
   "dependencies": {}
 }
-

@@ -127,7 +127,7 @@ struct AboutPage {
               }
             })
 
-            Text('《雾港回声》 v1.0.0  ·  王慧  ·  移动应用开发基础期末大作业')
+            Text('《潮汐盲区》 v1.0.0  ·  王慧  ·  移动应用开发基础期末大作业')
               .fontSize(10)
               .fontColor(Palette.TEXT_DIM)
               .textAlign(TextAlign.Center)

@@ -1,6 +1,20 @@
 {
   "app": {
-    "signingConfigs": [],
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "C:\\Users\\Administrator\\.ohos\\config\\default_MistHarborEchoes_9tUE9_nVHEGioI7wEKlZTBeF2IpIFAutMDPSWwOS3mU=.cer",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001A7877D8FA6969F9056BD477DB330D7F36090D62A912DBF273EB7C60276183F8BC746F69D2C13B",
+          "profile": "C:\\Users\\Administrator\\.ohos\\config\\default_MistHarborEchoes_9tUE9_nVHEGioI7wEKlZTBeF2IpIFAutMDPSWwOS3mU=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "C:\\Users\\Administrator\\.ohos\\config\\default_MistHarborEchoes_9tUE9_nVHEGioI7wEKlZTBeF2IpIFAutMDPSWwOS3mU=.p12",
+          "storePassword": "0000001AF887BBEB30FDB7FB6F2CCE92987A118BED351E0C603043DA67058FBA4B53F4E356F449C3C89C"
+        }
+      }
+    ],
     "products": [
       {
         "name": "default",
