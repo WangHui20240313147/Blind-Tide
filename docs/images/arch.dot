@@ -1,0 +1,58 @@
+digraph G {
+  graph [rankdir=TB, fontname="Noto Sans CJK SC", fontsize=13, bgcolor="white", nodesep=0.35, ranksep=0.55, compound=true, pad=0.3];
+  node [shape=box, style="rounded,filled", fontname="Noto Sans CJK SC", fontsize=11, color="#5D7A80", penwidth=1.1];
+  edge [fontname="Noto Sans CJK SC", fontsize=9, color="#5D7A80", arrowsize=0.7];
+
+  subgraph cluster_view {
+    label="视图层  UI Layer（ArkUI 页面 + 自定义组件）"; fontsize=12; color="#F2B563"; style="rounded,filled"; fillcolor="#FDF6EC";
+    Index [label="Index 首页\n开始/继续/入口", fillcolor="#FFFFFF"];
+    Story [label="StoryPage 剧情页\n打字机 / 选项 / 存读档", fillcolor="#FFF3E0"];
+    Archive [label="ArchivePage 存档页", fillcolor="#FFFFFF"];
+    Gallery [label="GalleryPage 结局图鉴", fillcolor="#FFFFFF"];
+    About [label="AboutPage 关于/重置", fillcolor="#FFFFFF"];
+    { rank=same; Index; Story; Archive; Gallery; About; }
+    Comp [label="公共组件：ScreenBg / StatBar / ChoiceCard\n@State · @Prop · @Builder", shape=component, fillcolor="#F5F5F5"];
+  }
+
+  subgraph cluster_service {
+    label="服务层  Service Layer（应用级单例，统一异常处理）"; fontsize=12; color="#7EC8E3"; style="rounded,filled"; fillcolor="#ECF7FB";
+    GameService [label="GameService（单例）\n开局 / 读档 / 自动存档 / 结算", fillcolor="#E1F2F9"];
+    SaveRepo [label="SaveRepository\n序列化 · 槽位管理 · 版本校验", fillcolor="#FFFFFF"];
+    PrefStore [label="PreferencesStore\nKeyValueStore 实现", fillcolor="#FFFFFF"];
+    Achievement [label="AchievementService\n成就判定", fillcolor="#FFFFFF"];
+  }
+
+  subgraph cluster_engine {
+    label="引擎层  Engine Layer（纯 TypeScript，可独立单元测试）"; fontsize=12; color="#9BE39B"; style="rounded,filled"; fillcolor="#F0FAF0";
+    Engine [label="StoryEngine\n① 图校验 ② 条件求值 ③ 效果应用 ④ 结局裁决", fillcolor="#E7F7E7"];
+    Err [label="StoryError\n错误码：NOT_CHOICE / CHOICE_LOCKED ...", fillcolor="#FFFFFF"];
+  }
+
+  subgraph cluster_data {
+    label="数据层  Data Layer"; fontsize=12; color="#B0BEC5"; style="rounded,filled"; fillcolor="#F7F9FA";
+    Model [label="领域模型\nStoryNode · Choice · Condition · Effect\nGameState · PlayerProfile", fillcolor="#FFFFFF"];
+    StoryData [label="剧情数据（42 节点）\n第一章 / 第二章 / 第三章 · 终章\n5 结局 + 判定规则", fillcolor="#FFFFFF"];
+  }
+
+  subgraph cluster_storage {
+    label="持久化  @ohos.data.preferences（用户首选项）"; fontsize=12; color="#BCAAA4"; style="rounded,filled"; fillcolor="#FAF6F4";
+    Disk [label="mistharbor_store\nsave_slot_0/1/2 · save_auto · profile", shape=cylinder, fillcolor="#FFFFFF"];
+  }
+
+  Story -> GameService [label="推进/选择"];
+  Index -> GameService [label="读档/存档查询"];
+  Archive -> GameService [label="列表/删除"];
+  Gallery -> GameService [label="读取档案"];
+  Comp -> Story [style=dashed, arrowhead=none, label="复用"];
+
+  GameService -> Engine [label="调用业务规则"];
+  GameService -> SaveRepo [label="save / load"];
+  GameService -> Achievement;
+  SaveRepo -> PrefStore [label="KeyValueStore"];
+  PrefStore -> Disk [label="put / get / flush"];
+
+  Engine -> Model [label="读状态 / 改状态"];
+  Err -> Engine [style=dotted, arrowhead=none];
+  Engine -> StoryData [label="构造时校验整图"];
+  StoryData -> Model;
+}

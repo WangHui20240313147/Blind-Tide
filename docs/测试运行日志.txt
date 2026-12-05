@@ -1,0 +1,217 @@
+$ node --experimental-transform-types --no-warnings tests/.build/tests/runTests.ts
+== 剧情引擎 / 核心业务逻辑 ==
+== 存档 / 档案 / 成就 ==
+
+========== 用例明细 ==========
+[PASS] T01 [正常] 剧情图可完整加载并完成校验
+        输入: createEngine()
+        预期: 42 个节点 / 5 个结局
+        实际: 42 个节点 / 5 个结局
+[PASS] T02 [正常] 开新档的初始属性与起始节点
+        输入: engine.start(now)
+        预期: c1_ferry|60|40|0|1
+        实际: c1_ferry|60|40|0|1
+[PASS] T03 [正常] 连续「继续」后进入第一个选项节点
+        输入: advance() × 2
+        预期: c1_pier_ask|choice|3
+        实际: c1_pier_ask|choice|3
+[PASS] T04 [正常] 真相路线：拿到钥匙 + 听过磁带 + 线索≥6
+        输入: zhou_truth → gate_key → meet_share → stairs_down → base_key → box_open → play_alone → final_leave
+        预期: E_TRUTH|潮汐的回声
+        实际: E_TRUTH|潮汐的回声
+[PASS] T05 [正常] 隐藏路线：集齐三件信物并点亮灯塔
+        输入: zhou_truth → gate_key → meet_share → stairs_up → lamp_log → base_key → box_open → play_alone → final_light
+        预期: E_HIDDEN|灯塔守夜人
+        实际: E_HIDDEN|灯塔守夜人
+[PASS] T06 [正常] 普通路线：带走未播放的磁带
+        输入: zhou_truth → gate_key → meet_share → stairs_down → base_key → box_open → play_keep → final_leave
+        预期: E_DAWN|晨雾将散
+        实际: E_DAWN|晨雾将散
+[PASS] T07 [正常] 独行路线：信任≤25 且从未合作
+        输入: zhou_lie → gate_window → meet_apart → stairs_down → base_retreat → box_open → play_keep → final_leave
+        预期: E_ALONE|独行者
+        实际: E_ALONE|独行者
+[PASS] T08 [正常] 失控路线：理智降到 15，触发掉落结局
+        输入: zhou_lie → gate_around → gate_window → meet_apart → stairs_down → base_force → box_open → play_alone → final_light
+        预期: E_LOST|雾中溺者
+        实际: E_LOST|雾中溺者
+[PASS] T09 [正常] 文案变体：持钥匙时 c1_gate 呈现不同叙述
+        输入: 持 brass_key / 未持 brass_key
+        预期: true|false
+        实际: true|false
+[PASS] T10 [正常] 未持钥匙时选项被锁定并显示原因，持钥匙时可选
+        输入: view(c1_gate_choice) 有/无 brass_key
+        预期: false|需要道具：铜钥匙|true
+        实际: false|需要道具：铜钥匙|true
+[PASS] T11 [正常] 节点效果只生效一次：绕塔后该选项不再可选
+        输入: 连续两次进入 c1_gate_choice
+        预期: false|需要前置选择条件|2
+        实际: false|需要前置选择条件|2
+[PASS] T12 [正常] 结局规则按优先级匹配：真相结局优先于独行结局
+        输入: truth 存档 + alone=true + trust=10
+        预期: E_TRUTH
+        实际: E_TRUTH
+[PASS] T13 [正常] 隐藏结局优先级高于失控结局
+        输入: hidden 存档 + sanity=10
+        预期: E_HIDDEN
+        实际: E_HIDDEN
+[PASS] T14 [正常] 每次选择都写入决策日志
+        输入: truthPath 共 8 次选择
+        预期: 8
+        实际: 8
+[PASS] T15 [边界] 属性上限裁剪：95 + 20 只生效 5 点
+        输入: sanity=95, delta=+20
+        预期: 5|100
+        实际: 5|100
+[PASS] T16 [边界] 属性下限裁剪：3 - 10 只扣 3 点，不会出现负数
+        输入: clue=3, delta=-10
+        预期: -3|0
+        实际: -3|0
+[PASS] T17 [边界] 阈值条件取等号时视为满足
+        输入: clue=2 / clue=1, 条件 clue≥2
+        预期: true|false
+        实际: true|false
+[PASS] T18 [边界] 重复获得同一道具不产生副本
+        输入: addItem(tape) 两次
+        预期: true|false|1
+        实际: true|false|1
+[PASS] T19 [边界] 图鉴按序号排序且数量为 5
+        输入: allEndings()
+        预期: E_HIDDEN|5
+        实际: E_HIDDEN|5
+[PASS] T20 [边界] 结局存档的探索度落在 0~100 之间（未走遍互斥分支）
+        输入: hidden 存档 progress()
+        预期: true
+        实际: true
+[PASS] T21 [异常] 叙事节点上调用 choose() 抛出 NOT_CHOICE
+        输入: choose(c1_ferry 上的任意选项)
+        预期: NOT_CHOICE
+        实际: NOT_CHOICE
+[PASS] T22 [异常] 选项 id 不存在时抛出 UNKNOWN_CHOICE
+        输入: choose(c1_pier_ask, "not_exist")
+        预期: UNKNOWN_CHOICE
+        实际: UNKNOWN_CHOICE
+[PASS] T23 [异常] 条件未满足的选项无法强行选择
+        输入: choose(c1_gate_choice, "gate_key") 无钥匙
+        预期: CHOICE_LOCKED
+        实际: CHOICE_LOCKED
+[PASS] T24 [异常] 选项节点上调用 advance() 抛出 NEED_CHOICE
+        输入: advance(c1_pier_ask)
+        预期: NEED_CHOICE
+        实际: NEED_CHOICE
+[PASS] T25 [异常] 剧情节点 id 重复时构造引擎失败
+        输入: 两个 id 均为 dup 的节点
+        预期: DUP_NODE
+        实际: DUP_NODE
+[PASS] T26 [异常] 节点指向不存在的目标时构造引擎失败
+        输入: nextId = "ghost"
+        预期: DANGLING_TARGET
+        实际: DANGLING_TARGET
+[PASS] T27 [异常] 起始节点不存在时构造引擎失败
+        输入: startNodeId = "nowhere"
+        预期: BAD_START
+        实际: BAD_START
+[PASS] T28 [异常] 存档指向的节点被删除后读取报 MISSING_NODE
+        输入: state.currentNodeId = "removed"
+        预期: MISSING_NODE
+        实际: MISSING_NODE
+[PASS] T29 [正常] 章节标签与进度随状态变化
+        输入: chapter=2 / chapter=4
+        预期: 第二章 · 水下回声|终章 · 潮汐
+        实际: 第二章 · 水下回声|终章 · 潮汐
+[PASS] T30 [边界] 空条件组视为满足，保证兜底结局可命中
+        输入: allPass([])
+        预期: true
+        实际: true
+[PASS] T31 [正常] 存档往返：节点、属性、道具、决策日志完全一致
+        输入: save(slot=1) → load(1)
+        预期: true
+        实际: true
+[PASS] T32 [正常] 关闭应用后重启仍能恢复进度（模拟杀进程）
+        输入: store.clone() → new SaveRepository.load(1)
+        预期: true|end_truth
+        实际: true|end_truth
+[PASS] T33 [正常] 存档卡片元信息可读（章节、探索度、理智）
+        输入: loadMeta(1)
+        预期: true|第二章 · 水下回声|50
+        实际: true|第二章 · 水下回声|50
+[PASS] T34 [正常] 自动存档（slot = -1）写入并可检测
+        输入: save(-1) → hasAutoSave()
+        预期: true
+        实际: true
+[PASS] T35 [正常] 玩家档案（图鉴 / 成就 / 统计）持久化
+        输入: saveProfile → 新实例 loadProfile
+        预期: true|E_TRUTH|8|76
+        实际: true|E_TRUTH|8|76
+[PASS] T36 [边界] 空存档位返回 null 而不是抛异常
+        输入: load(0) 空库
+        预期: null
+        实际: null
+[PASS] T37 [边界] 三槽位列表：写入 0/2 后只有槽 1 为空
+        输入: listSlots()
+        预期: true|false|true
+        实际: true|false|true
+[PASS] T38 [边界] 槽位越界（3）被拒绝
+        输入: load(3)
+        预期: BAD_SLOT
+        实际: BAD_SLOT
+[PASS] T39 [边界] 自动存档槽位不参与手动槽位越界校验
+        输入: load(-1) 空库
+        预期: null
+        实际: null
+[PASS] T40 [异常] 存档 JSON 损坏时抛出 CORRUPT_SAVE
+        输入: "save_slot_0" = "{not a json"
+        预期: CORRUPT_SAVE
+        实际: CORRUPT_SAVE
+[PASS] T41 [异常] 存档版本高于当前应用时拒绝读取
+        输入: version = 99
+        预期: NEWER_VERSION
+        实际: NEWER_VERSION
+[PASS] T42 [异常] 存档缺少 state 字段时抛出 CORRUPT_SAVE
+        输入: payload 无 state
+        预期: CORRUPT_SAVE
+        实际: CORRUPT_SAVE
+[PASS] T43 [异常] 磁盘写入失败时 save() 明确抛出错误
+        输入: FailingStore.putString throws
+        预期: disk write error
+        实际: disk write error
+[PASS] T44 [异常] 磁盘读取失败时不会吞掉异常
+        输入: FailingStore.getString throws
+        预期: disk read error
+        实际: disk read error
+[PASS] T45 [异常] 玩家档案损坏时降级为空档案，应用仍可用
+        输入: profile = "broken"
+        预期: 0
+        实际: 0
+[PASS] T46 [正常] 清空数据后存档与档案都为空
+        输入: clearAll()
+        预期: null|0
+        实际: null|0
+[PASS] T47 [正常] 做出第一次选择解锁成就
+        输入: totalChoices = 1
+        预期: A_FIRST_CHOICE
+        实际: A_FIRST_CHOICE
+[PASS] T48 [正常] 集齐三件信物解锁「拾遗者」
+        输入: items = brass_key/sea_log/tape
+        预期: A_TREASURE
+        实际: A_TREASURE
+[PASS] T49 [边界] 集齐五个结局才解锁「潮汐的读者」
+        输入: unlockedEndings.length = 5
+        预期: A_TRUTH,A_COLLECTOR
+        实际: A_TRUTH,A_COLLECTOR
+[PASS] T50 [边界] 结局不足五个时不误发成就
+        输入: unlockedEndings.length = 1
+        预期: 0
+        实际: 0
+[PASS] T51 [正常] SaveError 携带错误码与消息
+        输入: new SaveError("X","msg")
+        预期: X|msg
+        实际: X|msg
+
+========== 统计 ==========
+正常用例: 24/24 通过
+边界用例: 13/13 通过
+异常用例: 14/14 通过
+总计: 51/51 通过
+
+全部用例通过 ✔

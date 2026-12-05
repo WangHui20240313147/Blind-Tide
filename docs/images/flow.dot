@@ -1,0 +1,45 @@
+digraph F {
+  graph [rankdir=TB, fontname="Noto Sans CJK SC", fontsize=12, bgcolor="white", nodesep=0.3, ranksep=0.38, pad=0.25];
+  node [shape=box, style="rounded,filled", fontname="Noto Sans CJK SC", fontsize=10.5, color="#5D7A80", fillcolor="#FFFFFF", penwidth=1.0];
+  edge [fontname="Noto Sans CJK SC", fontsize=9, color="#5D7A80", arrowsize=0.65];
+
+  start [label="启动应用\nEntryAbility.onCreate → GameService.init()", shape=box, style="rounded,filled", fillcolor="#E1F2F9"];
+  home [label="首页 Index\n检测是否已有自动存档", fillcolor="#FDF6EC"];
+  branch [label="玩家选择入口", shape=diamond, style="filled", fillcolor="#FFF3E0", height=0.95];
+  newg [label="开始新游戏\nengine.start() 初始化属性"];
+  loadg [label="继续旅程 / 读取存档\nrepo.load(slot) + 节点有效性校验"];
+  cur [label="取当前节点\nengine.view(state)", fillcolor="#F0FAF0"];
+  judge [label="节点类型？", shape=diamond, style="filled", fillcolor="#FFF3E0", height=0.95];
+  dialog [label="叙事节点：打字机展示\n点击「继续」advance()"];
+  choice [label="选项节点：列出选项\n逐条条件求值"];
+  locked [label="条件未满足\n置灰 + 显示锁定原因", fillcolor="#FDECEC"];
+  pick [label="条件满足\nchoose(id) 应用效果", fillcolor="#F0FAF0"];
+  effect [label="更新状态\n属性裁剪 · 道具 · 标记 · 足迹"];
+  ending [label="判定节点 EVALUATE\n按优先级匹配结局规则"];
+  showend [label="结局页：标题 / 评级 / 正文\n写入图鉴 + 成就", fillcolor="#FDF6EC"];
+  save [label="自动存档 autoSave()\n（每次推进后覆盖写）", fillcolor="#ECF7FB"];
+  quit [label="退出 / 杀进程"];
+  restore [label="重新打开：读自动存档\n节点、属性、道具、日志完整恢复", fillcolor="#ECF7FB"];
+
+  start -> home -> branch;
+  branch -> newg [label="开始新的旅程"];
+  branch -> loadg [label="继续 / 读档"];
+  newg -> cur;
+  loadg -> cur;
+  cur -> judge;
+  judge -> dialog [label="DIALOGUE"];
+  judge -> choice [label="CHOICE"];
+  judge -> ending [label="EVALUATE"];
+  choice -> locked [label="任一条件不满足"];
+  choice -> pick [label="全部满足"];
+  locked -> choice [label="换一个选项", style=dashed];
+  pick -> effect;
+  dialog -> effect;
+  effect -> save;
+  save -> cur [label="渲染下一节点", constraint=false];
+  ending -> showend;
+  showend -> save [style=dashed, label="保留记录"];
+  save -> quit [style=dashed];
+  quit -> restore [style=dashed];
+  restore -> cur [style=dashed, label="恢复进度"];
+}
