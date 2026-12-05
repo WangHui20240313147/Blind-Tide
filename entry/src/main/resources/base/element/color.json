@@ -1,0 +1,13 @@
+{
+  "color": [
+    { "name": "start_window_background", "value": "#0B1A20" },
+    { "name": "bg_deep", "value": "#0B1A20" },
+    { "name": "bg_mid", "value": "#12303A" },
+    { "name": "text_primary", "value": "#E8F1F2" },
+    { "name": "text_secondary", "value": "#8FAEB4" },
+    { "name": "accent", "value": "#F2B563" },
+    { "name": "sanity", "value": "#7EC8E3" },
+    { "name": "trust", "value": "#F2B563" },
+    { "name": "clue", "value": "#9BE39B" }
+  ]
+}

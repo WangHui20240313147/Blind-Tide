@@ -1,0 +1,11 @@
+/node_modules
+/oh_modules
+/entry/oh_modules
+/.hvigor
+/.idea
+/local.properties
+/build
+/entry/build
+/entry/.preview
+*.hap
+*.hsp
