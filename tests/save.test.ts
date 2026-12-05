@@ -26,8 +26,8 @@ async function rejectCode(p: Promise<Object>): Promise<string> {
   }
 }
 
-const truthPath: string[] = ['zhou_truth', 'gate_key', 'meet_share', 'stairs_down', 'base_key',
-  'box_open', 'play_alone', 'final_leave'];
+const truthPath: string[] = ['guard_truth', 'hatch_key', 'walk_together', 'stairs_pit', 'pit_key',
+  'case_open', 'dev_self', 'last_leave'];
 
 export async function runSaveTests(h: Harness): Promise<void> {
   const engine: StoryEngine = createEngine();
@@ -69,7 +69,7 @@ export async function runSaveTests(h: Harness): Promise<void> {
 
   // 玩家档案
   const profile: PlayerProfile = new PlayerProfile();
-  profile.unlockEnding('E_TRUTH');
+  profile.unlockEnding('E_NIGHT');
   profile.unlockAchievement('A_TRUTH');
   profile.totalChoices = 8;
   profile.playthroughs = 1;
@@ -77,8 +77,8 @@ export async function runSaveTests(h: Harness): Promise<void> {
   await repo.saveProfile(profile);
   const profile2: PlayerProfile = await new SaveRepository(store.clone()).loadProfile();
   h.check('T35', '正常', '玩家档案（图鉴 / 成就 / 统计）持久化',
-    'saveProfile → 新实例 loadProfile', 'true|E_TRUTH|8|76',
-    profile2.hasEnding('E_TRUTH') + '|' + profile2.unlockedEndings[0] + '|' + profile2.totalChoices + '|' +
+    'saveProfile → 新实例 loadProfile', 'true|E_NIGHT|8|76',
+    profile2.hasEnding('E_NIGHT') + '|' + profile2.unlockedEndings[0] + '|' + profile2.totalChoices + '|' +
       profile2.bestProgress);
 
   // ---------------- 边界 ----------------
@@ -109,7 +109,7 @@ export async function runSaveTests(h: Harness): Promise<void> {
 
   const newerStore: MemoryStore = new MemoryStore();
   await newerStore.putString('save_slot_0',
-    JSON.stringify({ version: 99, savedAt: 1, slot: 0, meta: {}, state: { currentNodeId: 'c1_ferry' } }));
+    JSON.stringify({ version: 99, savedAt: 1, slot: 0, meta: {}, state: { currentNodeId: 'c1_dike' } }));
   h.check('T41', '异常', '存档版本高于当前应用时拒绝读取',
     'version = 99', 'NEWER_VERSION',
     await rejectCode(new SaveRepository(newerStore).load(0) as Promise<Object>));
@@ -153,21 +153,21 @@ export async function runSaveTests(h: Harness): Promise<void> {
     'totalChoices = 1', 'A_FIRST_CHOICE', a1.join(','));
 
   const treasure: GameState = engine.start(FIXED_NOW);
-  treasure.addItem('brass_key');
-  treasure.addItem('sea_log');
-  treasure.addItem('tape');
+  treasure.addItem('sluice_key');
+  treasure.addItem('gauge_book');
+  treasure.addItem('film_roll');
   const a2: string[] = AchievementService.evaluate(new PlayerProfile(), treasure);
   h.check('T48', '正常', '集齐三件信物解锁「拾遗者」',
-    'items = brass_key/sea_log/tape', 'A_TREASURE', a2.join(','));
+    'items = sluice_key/gauge_book/film_roll', 'A_TREASURE', a2.join(','));
 
   const p3: PlayerProfile = new PlayerProfile();
-  p3.unlockedEndings = ['E_HIDDEN', 'E_TRUTH', 'E_DAWN', 'E_ALONE', 'E_LOST'];
+  p3.unlockedEndings = ['E_KEEPER', 'E_NIGHT', 'E_EBB', 'E_WALKER', 'E_WHITE'];
   const a3: string[] = AchievementService.evaluate(p3, null);
   h.check('T49', '边界', '集齐五个结局才解锁「潮汐的读者」',
     'unlockedEndings.length = 5', 'A_TRUTH,A_COLLECTOR', a3.join(','));
 
   const p4: PlayerProfile = new PlayerProfile();
-  p4.unlockedEndings = ['E_DAWN'];
+  p4.unlockedEndings = ['E_EBB'];
   const a4: string[] = AchievementService.evaluate(p4, null);
   h.check('T50', '边界', '结局不足五个时不误发成就',
     'unlockedEndings.length = 1', '0', a4.length.toString());

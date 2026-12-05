@@ -72,7 +72,7 @@ export class NodeView {
 /** 一次操作（继续 / 选择）的结果 */
 export class StepResult {
   readonly view: NodeView;
-  /** 本次操作产生的反馈文案，如「理智 -10」「获得道具：铜钥匙」 */
+  /** 本次操作产生的反馈文案，如「理智 -10」「获得道具：闸房钥匙」 */
   readonly notices: string[];
 
   constructor(view: NodeView, notices: string[]) {
@@ -480,16 +480,16 @@ export class StoryEngine {
 
   static chapterLabel(chapter: number): string {
     if (chapter === 1) {
-      return '第一章 · 雾中来客';
+      return '第一章 · 雨夜旧账';
     }
     if (chapter === 2) {
-      return '第二章 · 水下回声';
+      return '第二章 · 井下刻度';
     }
     if (chapter === 3) {
-      return '第三章 · 磁带背面';
+      return '第三章 · 胶片背面';
     }
     if (chapter === 4) {
-      return '终章 · 潮汐';
+      return '终章 · 退潮';
     }
     return '第' + chapter + '章';
   }

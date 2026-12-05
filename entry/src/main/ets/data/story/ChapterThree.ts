@@ -1,5 +1,5 @@
 /**
- * 第三章 + 终章：磁带背面 / 潮汐
+ * 第三章 + 终章：胶片背面 / 退潮
  * 本章包含结局判定节点（EVALUATE）与五个结局节点。
  */
 
@@ -14,76 +14,77 @@ import {
 
 export const CHAPTER_THREE: StoryNode[] = [
   new StoryNode({
-    id: 'c3_tape',
+    id: 'c3_dev',
     chapter: 3,
     kind: NodeKind.DIALOGUE,
     speaker: '旁白',
-    text: '地下室角落有一台老式录音机，插头被人拔了，线头却被仔细缠好。潮水已经到膝盖，你还有不到二十分钟。',
-    nextId: 'c3_play_choice'
+    text: '井壁的凹龛里藏着冲洗罐、显影粉和一枚放大镜，都用防水布裹着。水到膝盖，你还有不到二十分钟。',
+    nextId: 'c3_dev_choice'
   }),
   new StoryNode({
-    id: 'c3_play_choice',
+    id: 'c3_dev_choice',
     chapter: 3,
     kind: NodeKind.CHOICE,
     speaker: '我',
-    text: '磁带在手里比想象中沉。',
+    text: '胶片卷在手里，比想象中沉。',
     choices: [
-      new Choice('play_alone', '自己按下播放键', 'c3_voice',
+      new Choice('dev_self', '自己冲洗，一格一格看', 'c3_rec_self',
         [Condition.attrGte(AttrKey.SANITY, 30)],
-        [Effect.flag('played', true), Effect.attr(AttrKey.CLUE, 2), Effect.attr(AttrKey.SANITY, -15),
-          Effect.tag('heard_tape')], '我需要亲耳听见，哪怕听见的是我自己'),
-      new Choice('play_lin', '让林夏来按', 'c3_voice_lin',
-        [Condition.flag('with_lin', true)],
-        [Effect.flag('played', true), Effect.attr(AttrKey.CLUE, 1), Effect.attr(AttrKey.TRUST, 10),
-          Effect.attr(AttrKey.SANITY, -10), Effect.tag('heard_tape')], '有些声音，应该由等得最久的人先听见'),
-      new Choice('play_keep', '把磁带收好，先离开', 'c3_leave', [],
-        [Effect.attr(AttrKey.SANITY, 5), Effect.flag('kept_tape', true), Effect.attr(AttrKey.TRUST, -5)],
-        '现在听，我可能走不出这间地下室')
+        [Effect.flag('heard_film', true), Effect.attr(AttrKey.CLUE, 2), Effect.attr(AttrKey.SANITY, -15),
+          Effect.tag('heard_film')], '我需要亲眼看见，哪怕看见的是我自己'),
+      new Choice('dev_lin', '让程雨来冲', 'c3_rec_lin',
+        [Condition.flag('with_her', true)],
+        [Effect.flag('heard_film', true), Effect.attr(AttrKey.CLUE, 1), Effect.attr(AttrKey.TRUST, 10),
+          Effect.attr(AttrKey.SANITY, -10), Effect.tag('heard_film')], '有些画面，应该由等得最久的人先看'),
+      new Choice('dev_keep', '把胶片收好，先离开', 'c3_pocket', [],
+        [Effect.attr(AttrKey.SANITY, 5), Effect.flag('kept_film', true), Effect.attr(AttrKey.TRUST, -5)],
+        '现在冲它，我可能走不出这口井')
     ]
   }),
   new StoryNode({
-    id: 'c3_voice',
+    id: 'c3_rec_self',
     chapter: 3,
     kind: NodeKind.DIALOGUE,
-    speaker: '录音',
-    text: '磁带转起来，先是三分钟的海声。然后姐姐的声音：“沈砚，如果你听到这里，说明灯还亮着。1999年那晚，' +
-      '是老周把灯调暗了七分钟。他以为不会有人知道。”',
-    nextId: 'c3_final_choice'
+    speaker: '胶片',
+    text: '第十二格：闸房的启闭机，摇把停在原位，旁边的时钟指向 23:40。第十三格：闸门还是关着的，' +
+      '堤外的水面已经高过堤顶。你数了三遍，两格之间隔了整整四十分钟。',
+    nextId: 'c3_last_choice'
   }),
   new StoryNode({
-    id: 'c3_voice_lin',
+    id: 'c3_rec_lin',
     chapter: 3,
     kind: NodeKind.DIALOGUE,
-    speaker: '录音',
-    text: '林夏的手指按下去。姐姐的声音从劣质喇叭里挤出来：“……七分钟。老周说那只是省油。四十七个人，' +
-      '是因为七分钟的省油。”林夏没有哭，只是把手电关掉了。',
-    nextId: 'c3_final_choice'
+    speaker: '胶片',
+    text: '程雨把放大镜举到眼前，一格一格看。第十二格上，摇把是空的；第十三格，水已经翻过堤顶。' +
+      '她很久没有说话，最后只说了一句：“他们晚了四十分钟。”她没有哭，只是把手电关掉了。',
+    nextId: 'c3_last_choice'
   }),
   new StoryNode({
-    id: 'c3_leave',
+    id: 'c3_pocket',
     chapter: 3,
     kind: NodeKind.DIALOGUE,
     speaker: '旁白',
-    text: '你把磁带塞进内袋，铁盒留在水里。上楼梯时，身后传来一声很轻的“咔哒”，像有人替你按下了播放键。',
-    nextId: 'c3_final_choice',
-    effects: [Effect.tag('left_tape_unplayed')]
+    text: '你把胶片塞进防水袋，铁皮箱留在水里。上井的时候，身后传来一声很轻的“咔哒”，' +
+      '像有人替你合上了箱盖。',
+    nextId: 'c3_last_choice',
+    effects: [Effect.tag('left_film')]
   }),
   new StoryNode({
-    id: 'c3_final_choice',
+    id: 'c3_last_choice',
     chapter: 3,
     kind: NodeKind.CHOICE,
     speaker: '我',
-    text: '塔外，雾里有一艘船的汽笛，隔很久才响一次。',
+    text: '堤外，雨停了，远处有一列货车的灯在雾里挪动。',
     choices: [
-      new Choice('final_light', '上楼点亮灯塔，让那艘船看见', 'c4_eval', [],
-        [Effect.attr(AttrKey.SANITY, -5), Effect.flag('lit_lamp', true)], '灯亮着，就说明还有人在等'),
-      new Choice('final_leave', '带着磁带离开雾港', 'c4_eval', [],
-        [Effect.attr(AttrKey.SANITY, 5), Effect.flag('left_island', true)], '把真相交给外面的人'),
-      new Choice('final_confront', '去问老周：那七分钟', 'c4_eval', [Condition.item('tape')],
-        [Effect.attr(AttrKey.SANITY, -10), Effect.attr(AttrKey.CLUE, 1), Effect.flag('confronted_zhou', true)],
+      new Choice('last_gate', '上楼开闸，把水放出去', 'c4_eval', [],
+        [Effect.attr(AttrKey.SANITY, -5), Effect.flag('opened_sluice', true)], '闸门开了，低圩就还有时间'),
+      new Choice('last_leave', '带着胶片离开北堤', 'c4_eval', [],
+        [Effect.attr(AttrKey.SANITY, 5), Effect.flag('left_site', true)], '把证据交给外面的人'),
+      new Choice('last_face', '去问老韩：那四十分钟', 'c4_eval', [Condition.item('film_roll')],
+        [Effect.attr(AttrKey.SANITY, -10), Effect.attr(AttrKey.CLUE, 1), Effect.flag('asked_guard', true)],
         '当面问他，看他敢不敢看我的眼睛'),
-      new Choice('final_stay', '留下来，等下一次潮汐', 'c4_eval', [Condition.attrGte(AttrKey.CLUE, 5)],
-        [Effect.attr(AttrKey.CLUE, 1), Effect.flag('stayed', true)], '我还差最后一块拼图')
+      new Choice('last_wait', '留下来，等下一次涨潮', 'c4_eval', [Condition.attrGte(AttrKey.CLUE, 5)],
+        [Effect.attr(AttrKey.CLUE, 1), Effect.flag('stayed_tide', true)], '我还差最后一块拼图')
     ]
   }),
   new StoryNode({
@@ -92,59 +93,59 @@ export const CHAPTER_THREE: StoryNode[] = [
     kind: NodeKind.EVALUATE,
     speaker: '旁白',
     text: '',
-    nextId: 'end_dawn'
+    nextId: 'end_ebb'
   }),
   new StoryNode({
-    id: 'end_hidden',
+    id: 'end_keeper',
     chapter: 4,
     kind: NodeKind.ENDING,
-    speaker: '灯塔守夜人',
-    endingId: 'E_HIDDEN',
-    text: '你把三件东西并排放在操作台上：铜钥匙、航海日志、磁带。灯芯烧到最亮的那一刻，雾被推开一个圆形的洞，' +
-      '洞里没有船，只有一片很安静的、不属于这个季节的星空。\n\n老周站在门口，没有进来。“你姐姐也这样点过一次灯。”' +
-      '他说，“然后她说，她要留在这里，替那四十七个人看着海。”\n\n你伸手握住灯机的转轮，铁是温的。' +
-      '身后传来林夏的声音：“这次，换我等你。”'
+    speaker: '守堤人',
+    endingId: 'E_KEEPER',
+    text: '你把三件东西并排在操作台上：闸房钥匙、水位记载簿、胶片。闸灯烧到最亮的那一刻，雨真的停了，' +
+      '堤外的水面退下去半尺，露出二十九年没人见过的旧闸槽。\n\n老韩站在门口，没有进来。“你姑姑也这样开过一次闸。”' +
+      '他说，“开完她说，她要留下来，替低圩那十一个人看着水。”\n\n你伸手握住启闭机的摇把，铁是温的。' +
+      '身后传来程雨的声音：“这次，换我等你。”'
   }),
   new StoryNode({
-    id: 'end_truth',
+    id: 'end_night',
     chapter: 4,
     kind: NodeKind.ENDING,
-    speaker: '潮汐的回声',
-    endingId: 'E_TRUTH',
-    text: '磁带在天亮前被送上了岸。海事调查组第三次上岛时，老周坐在码头等他们，烟抽了一半就灭了。' +
-      '他没有辩解，只说了一句：“那七分钟，我以为海上什么都没有。”\n\n姐姐的名字出现在结案报告的第三页，' +
-      '不再是“失踪”，而是“记录者”。林夏把那段录音剪进了节目，结尾留了整整七分钟的空白——' +
-      '她说，那是给听不见的人留的。'
+    speaker: '决口之夜',
+    endingId: 'E_NIGHT',
+    text: '胶片在天亮前被送上了岸。县里的调查组第三次上堤时，老韩坐在闸房门口等他们，烟抽了一半就灭了。' +
+      '他没有辩解，只说了一句：“那四十分钟，我以为水不会上来。”\n\n姑姑的名字出现在结案报告的第三页，' +
+      '不再是“失踪”，而是“记录者”。程雨把那卷胶片做成了专题，结尾留了整整四十分钟的空白——' +
+      '她说，那是给没听见警报的人留的。'
   }),
   new StoryNode({
-    id: 'end_dawn',
+    id: 'end_ebb',
     chapter: 4,
     kind: NodeKind.ENDING,
-    speaker: '晨雾将散',
-    endingId: 'E_DAWN',
-    text: '你带着没有被打开的答案离开了雾港。船开出很远，灯塔还在原地眨眼，一明一灭，像一句没说完的话。\n\n' +
-      '有些故事不会给你真相，只给你一个可以继续活下去的版本。你把磁带放在窗边，任海风把它吹凉，' +
-      '直到天亮，雾散了，海面平得像一张没有写过的纸。'
+    speaker: '潮退之后',
+    endingId: 'E_EBB',
+    text: '你带着没有冲洗的答案离开了北堤。班车开出很远，观测站的顶灯还在原地亮着，一明一灭，' +
+      '像一句没说完的话。\n\n有些故事不会给你真相，只给你一个可以继续活下去的版本。你把胶片放在窗边，' +
+      '任海风把它吹凉，直到天亮，潮退了，滩面平得像一张没有写过的记录纸。'
   }),
   new StoryNode({
-    id: 'end_alone',
+    id: 'end_walker',
     chapter: 4,
     kind: NodeKind.ENDING,
     speaker: '独行者',
-    endingId: 'E_ALONE',
-    text: '你一个人走出雾港。林夏站在码头尽头，手电一直没有打开。你们之间隔着二十米和三年，谁都没有先开口。\n\n' +
-      '船离岸时，你回头看了一眼——灯塔的光灭了。不是坏了，是有人亲手关掉了它。你忽然明白，' +
-      '这座塔从来不是在为船指路，它只是在等一个愿意留下来的人。而你们两个，都选择了走。'
+    endingId: 'E_WALKER',
+    text: '你一个人走出北堤。程雨站在堤尾，手电一直没有打开。你们之间隔着二十米和二十九年，谁都没有先开口。\n\n' +
+      '班车离站时，你回头看了一眼——闸灯灭了。不是坏了，是有人亲手关掉了它。你忽然明白，' +
+      '那盏灯从来不是在给船指路，它只是在等一个愿意留下来的人。而你们两个，都选择了走。'
   }),
   new StoryNode({
-    id: 'end_lost',
+    id: 'end_white',
     chapter: 4,
     kind: NodeKind.ENDING,
-    speaker: '雾中溺者',
-    endingId: 'E_LOST',
-    text: '水漫过胸口的时候，你还在数磁带的转数。一圈，两圈，三圈——姐姐的声音变得很慢，' +
+    speaker: '白潮',
+    endingId: 'E_WHITE',
+    text: '水漫过胸口的时候，你还在数胶片的格数。一格，两格，三格——姑姑的声音变得很慢，' +
       '慢得像从很深的地方浮上来。\n\n' +
-      '最后你听见的不是海，是灯塔的灯机在头顶转动：咔、咔、咔。有人在你耳边说“别让灯灭”，' +
-      '你分不清那是姐姐，还是你自己。\n\n雾港的潮水每天涨落两次，从不迟到。'
+      '最后你听见的不是水，是闸房里启闭机在头顶转动：咔、咔、咔。有人在你耳边说“别让闸灯灭”，' +
+      '你分不清那是姑姑，还是你自己。\n\n北堤的潮水每天涨落两次，从不迟到。'
   })
 ];

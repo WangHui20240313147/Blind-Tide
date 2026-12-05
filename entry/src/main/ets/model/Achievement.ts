@@ -21,9 +21,9 @@ export class AchievementDef {
 
 export const ACHIEVEMENTS: AchievementDef[] = [
   new AchievementDef('A_FIRST_CHOICE', '第一次呼吸', '做出第一个改变走向的选择'),
-  new AchievementDef('A_TREASURE', '拾遗者', '在同一局中集齐铜钥匙、航海日志与录音带'),
-  new AchievementDef('A_TRUTH', '听见回声', '达成真相结局「潮汐的回声」'),
-  new AchievementDef('A_COLLECTOR', '潮汐的读者', '解锁全部五个结局')
+  new AchievementDef('A_TREASURE', '拾遗者', '在同一局中集齐闸房钥匙、水位记载簿与胶片'),
+  new AchievementDef('A_TRUTH', '看见钟点', '达成真相结局「决口之夜」'),
+  new AchievementDef('A_COLLECTOR', '退潮的读者', '解锁全部五个结局')
 ];
 
 export class AchievementService {
@@ -33,10 +33,10 @@ export class AchievementService {
     if (profile.totalChoices >= 1) {
       result.push('A_FIRST_CHOICE');
     }
-    if (state !== null && state.hasItem('brass_key') && state.hasItem('sea_log') && state.hasItem('tape')) {
+    if (state !== null && state.hasItem('sluice_key') && state.hasItem('gauge_book') && state.hasItem('film_roll')) {
       result.push('A_TREASURE');
     }
-    if (profile.hasEnding('E_TRUTH')) {
+    if (profile.hasEnding('E_NIGHT')) {
       result.push('A_TRUTH');
     }
     if (profile.unlockedEndings.length >= 5) {

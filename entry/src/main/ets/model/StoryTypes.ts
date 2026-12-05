@@ -83,14 +83,14 @@ export function attrLabel(key: string): string {
 
 /** 道具中文名，用于效果提示与背包 */
 export function itemLabel(key: string): string {
-  if (key === 'brass_key') {
-    return '铜钥匙';
+  if (key === 'sluice_key') {
+    return '闸房钥匙';
   }
-  if (key === 'sea_log') {
-    return '航海日志';
+  if (key === 'gauge_book') {
+    return '水位记载簿';
   }
-  if (key === 'tape') {
-    return '录音带';
+  if (key === 'film_roll') {
+    return '胶片';
   }
   return key;
 }
