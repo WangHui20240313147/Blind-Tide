@@ -9,52 +9,52 @@ $ node --experimental-transform-types --no-warnings tests/.build/tests/runTests.
         实际: 42 个节点 / 5 个结局
 [PASS] T02 [正常] 开新档的初始属性与起始节点
         输入: engine.start(now)
-        预期: c1_ferry|60|40|0|1
-        实际: c1_ferry|60|40|0|1
+        预期: c1_dike|60|40|0|1
+        实际: c1_dike|60|40|0|1
 [PASS] T03 [正常] 连续「继续」后进入第一个选项节点
         输入: advance() × 2
-        预期: c1_pier_ask|choice|3
-        实际: c1_pier_ask|choice|3
-[PASS] T04 [正常] 真相路线：拿到钥匙 + 听过磁带 + 线索≥6
-        输入: zhou_truth → gate_key → meet_share → stairs_down → base_key → box_open → play_alone → final_leave
-        预期: E_TRUTH|潮汐的回声
-        实际: E_TRUTH|潮汐的回声
-[PASS] T05 [正常] 隐藏路线：集齐三件信物并点亮灯塔
-        输入: zhou_truth → gate_key → meet_share → stairs_up → lamp_log → base_key → box_open → play_alone → final_light
-        预期: E_HIDDEN|灯塔守夜人
-        实际: E_HIDDEN|灯塔守夜人
-[PASS] T06 [正常] 普通路线：带走未播放的磁带
-        输入: zhou_truth → gate_key → meet_share → stairs_down → base_key → box_open → play_keep → final_leave
-        预期: E_DAWN|晨雾将散
-        实际: E_DAWN|晨雾将散
+        预期: c1_shed_ask|choice|3
+        实际: c1_shed_ask|choice|3
+[PASS] T04 [正常] 真相路线：拿到钥匙 + 看过胶片 + 线索≥6
+        输入: guard_truth → hatch_key → walk_together → stairs_pit → pit_key → case_open → dev_self → last_leave
+        预期: E_NIGHT|决口之夜
+        实际: E_NIGHT|决口之夜
+[PASS] T05 [正常] 隐藏路线：集齐三件信物并开闸泄水
+        输入: guard_truth → hatch_key → walk_together → stairs_sluice → room_book → pit_key → case_open → dev_self → last_gate
+        预期: E_KEEPER|守堤人
+        实际: E_KEEPER|守堤人
+[PASS] T06 [正常] 普通路线：带走未冲洗的胶片
+        输入: guard_truth → hatch_key → walk_together → stairs_pit → pit_key → case_open → dev_keep → last_leave
+        预期: E_EBB|潮退之后
+        实际: E_EBB|潮退之后
 [PASS] T07 [正常] 独行路线：信任≤25 且从未合作
-        输入: zhou_lie → gate_window → meet_apart → stairs_down → base_retreat → box_open → play_keep → final_leave
-        预期: E_ALONE|独行者
-        实际: E_ALONE|独行者
+        输入: guard_lie → hatch_climb → walk_apart → stairs_pit → pit_wait → case_open → dev_keep → last_leave
+        预期: E_WALKER|独行者
+        实际: E_WALKER|独行者
 [PASS] T08 [正常] 失控路线：理智降到 15，触发掉落结局
-        输入: zhou_lie → gate_around → gate_window → meet_apart → stairs_down → base_force → box_open → play_alone → final_light
-        预期: E_LOST|雾中溺者
-        实际: E_LOST|雾中溺者
-[PASS] T09 [正常] 文案变体：持钥匙时 c1_gate 呈现不同叙述
-        输入: 持 brass_key / 未持 brass_key
+        输入: guard_lie → hatch_walk → hatch_climb → walk_apart → stairs_pit → pit_pry → case_open → dev_self → last_gate
+        预期: E_WHITE|白潮
+        实际: E_WHITE|白潮
+[PASS] T09 [正常] 文案变体：持钥匙时 c1_hatch 呈现不同叙述
+        输入: 持 sluice_key / 未持 sluice_key
         预期: true|false
         实际: true|false
 [PASS] T10 [正常] 未持钥匙时选项被锁定并显示原因，持钥匙时可选
-        输入: view(c1_gate_choice) 有/无 brass_key
-        预期: false|需要道具：铜钥匙|true
-        实际: false|需要道具：铜钥匙|true
+        输入: view(c1_hatch_choice) 有/无 sluice_key
+        预期: false|需要道具：闸房钥匙|true
+        实际: false|需要道具：闸房钥匙|true
 [PASS] T11 [正常] 节点效果只生效一次：绕塔后该选项不再可选
-        输入: 连续两次进入 c1_gate_choice
+        输入: 连续两次进入 c1_hatch_choice
         预期: false|需要前置选择条件|2
         实际: false|需要前置选择条件|2
 [PASS] T12 [正常] 结局规则按优先级匹配：真相结局优先于独行结局
-        输入: truth 存档 + alone=true + trust=10
-        预期: E_TRUTH
-        实际: E_TRUTH
+        输入: truth 存档 + kept_distance=true + trust=10
+        预期: E_NIGHT
+        实际: E_NIGHT
 [PASS] T13 [正常] 隐藏结局优先级高于失控结局
         输入: hidden 存档 + sanity=10
-        预期: E_HIDDEN
-        实际: E_HIDDEN
+        预期: E_KEEPER
+        实际: E_KEEPER
 [PASS] T14 [正常] 每次选择都写入决策日志
         输入: truthPath 共 8 次选择
         预期: 8
@@ -72,31 +72,31 @@ $ node --experimental-transform-types --no-warnings tests/.build/tests/runTests.
         预期: true|false
         实际: true|false
 [PASS] T18 [边界] 重复获得同一道具不产生副本
-        输入: addItem(tape) 两次
+        输入: addItem(film_roll) 两次
         预期: true|false|1
         实际: true|false|1
 [PASS] T19 [边界] 图鉴按序号排序且数量为 5
         输入: allEndings()
-        预期: E_HIDDEN|5
-        实际: E_HIDDEN|5
+        预期: E_KEEPER|5
+        实际: E_KEEPER|5
 [PASS] T20 [边界] 结局存档的探索度落在 0~100 之间（未走遍互斥分支）
         输入: hidden 存档 progress()
         预期: true
         实际: true
 [PASS] T21 [异常] 叙事节点上调用 choose() 抛出 NOT_CHOICE
-        输入: choose(c1_ferry 上的任意选项)
+        输入: choose(c1_dike 上的任意选项)
         预期: NOT_CHOICE
         实际: NOT_CHOICE
 [PASS] T22 [异常] 选项 id 不存在时抛出 UNKNOWN_CHOICE
-        输入: choose(c1_pier_ask, "not_exist")
+        输入: choose(c1_shed_ask, "not_exist")
         预期: UNKNOWN_CHOICE
         实际: UNKNOWN_CHOICE
 [PASS] T23 [异常] 条件未满足的选项无法强行选择
-        输入: choose(c1_gate_choice, "gate_key") 无钥匙
+        输入: choose(c1_hatch_choice, "hatch_key") 无钥匙
         预期: CHOICE_LOCKED
         实际: CHOICE_LOCKED
 [PASS] T24 [异常] 选项节点上调用 advance() 抛出 NEED_CHOICE
-        输入: advance(c1_pier_ask)
+        输入: advance(c1_shed_ask)
         预期: NEED_CHOICE
         实际: NEED_CHOICE
 [PASS] T25 [异常] 剧情节点 id 重复时构造引擎失败
@@ -117,8 +117,8 @@ $ node --experimental-transform-types --no-warnings tests/.build/tests/runTests.
         实际: MISSING_NODE
 [PASS] T29 [正常] 章节标签与进度随状态变化
         输入: chapter=2 / chapter=4
-        预期: 第二章 · 水下回声|终章 · 潮汐
-        实际: 第二章 · 水下回声|终章 · 潮汐
+        预期: 第二章 · 井下刻度|终章 · 退潮
+        实际: 第二章 · 井下刻度|终章 · 退潮
 [PASS] T30 [边界] 空条件组视为满足，保证兜底结局可命中
         输入: allPass([])
         预期: true
@@ -129,8 +129,8 @@ $ node --experimental-transform-types --no-warnings tests/.build/tests/runTests.
         实际: true
 [PASS] T32 [正常] 关闭应用后重启仍能恢复进度（模拟杀进程）
         输入: store.clone() → new SaveRepository.load(1)
-        预期: true|end_truth
-        实际: true|end_truth
+        预期: true|end_night
+        实际: true|end_night
 [PASS] T33 [正常] 存档卡片元信息可读（章节、探索度、理智）
         输入: loadMeta(1)
         预期: true|第二章 · 水下回声|50
@@ -141,8 +141,8 @@ $ node --experimental-transform-types --no-warnings tests/.build/tests/runTests.
         实际: true
 [PASS] T35 [正常] 玩家档案（图鉴 / 成就 / 统计）持久化
         输入: saveProfile → 新实例 loadProfile
-        预期: true|E_TRUTH|8|76
-        实际: true|E_TRUTH|8|76
+        预期: true|E_NIGHT|8|76
+        实际: true|E_NIGHT|8|76
 [PASS] T36 [边界] 空存档位返回 null 而不是抛异常
         输入: load(0) 空库
         预期: null
@@ -192,7 +192,7 @@ $ node --experimental-transform-types --no-warnings tests/.build/tests/runTests.
         预期: A_FIRST_CHOICE
         实际: A_FIRST_CHOICE
 [PASS] T48 [正常] 集齐三件信物解锁「拾遗者」
-        输入: items = brass_key/sea_log/tape
+        输入: items = sluice_key/gauge_book/film_roll
         预期: A_TREASURE
         实际: A_TREASURE
 [PASS] T49 [边界] 集齐五个结局才解锁「潮汐的读者」
